@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFlow - Productivity Made Simple</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --bg: #fdfdfd;
+      --text: #333;
+      --card-bg: #fff;
+    }
+
+    [data-theme='dark'] {
+      --primary: #4f46e5;
+      --bg: #1e1e2f;
+      --text: #eee;
+      --card-bg: #2e2e3e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--card-bg);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+
+    .toggle-theme {
+      background: none;
+      border: 2px solid var(--primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    header.hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: #fff;
+    }
+
+    header.hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    header.hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-btn {
+      background-color: #fff;
+      color: #4f46e5;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero img {
+      margin-top: 3rem;
+      max-width: 500px;
+      width: 100%;
+      height: auto;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    .feature-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .feature {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .pricing, .contact {
+      background: var(--card-bg);
+    }
+
+    .pricing-grid, .contact-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      header.hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+  <nav>
+    <div class="logo">SmartFlow</div>
+    <ul>
+      <li><a href="#features" class="active">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="toggle-theme" onclick="toggleTheme()">Dark Mode</button>
+  </nav>
+
+  <header class="hero" id="home">
+    <h1>SmartFlow</h1>
+    <p>Productivity made simple with powerful tools for teams and individuals</p>
+    <a href="#features" class="cta-btn">Get Started</a>
+    <img src="https://illustrations.popsy.co/gray/work-from-home.svg" alt="Hero Illustration">
+  </header>
+
+  <section class="features" id="features">
+    <h2>Core Features</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <i class="fas fa-check-circle"></i>
+        <h3>Task Management</h3>
+        <p>Organize tasks effortlessly with drag & drop boards and smart checklists.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-users"></i>
+        <h3>Team Collaboration</h3>
+        <p>Share updates, assign tasks, and communicate clearly with your team.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Analytics Dashboard</h3>
+        <p>Track progress with visual insights, stats, and custom reports.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2>Our Pricing</h2>
+    <div class="pricing-grid">
+      <div class="card">
+        <h3>Free</h3>
+        <p>Basic features for individuals and personal use.</p>
+      </div>
+      <div class="card">
+        <h3>Pro</h3>
+        <p>Advanced features for growing teams. $9.99/month.</p>
+      </div>
+      <div class="card">
+        <h3>Enterprise</h3>
+        <p>Custom solutions for large organizations. Contact us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Email</h3>
+        <p>support@smartflow.com</p>
+      </div>
+      <div class="card">
+        <h3>Phone</h3>
+        <p>+1 (800) 123-4567</p>
+      </div>
+      <div class="card">
+        <h3>Address</h3>
+        <p>123 Startup Lane, Innovation City, USA</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 SmartFlow. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+    }
+  </script>
+</body>
+
+</html>
